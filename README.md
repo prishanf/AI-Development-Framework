@@ -110,6 +110,7 @@ flowchart LR
 | `adapters/` | How to wire the contracts onto your agent surface | yes |
 | `diagrams/` | Focused Mermaid views, derived from the canonical workflow | no |
 | `examples/` | A feature through release, and one that goes wrong | no |
+| `proposals/` | Findings from real installs, written up before they become changes | no |
 
 The vendored set is closed under linking: nothing inside it links out to anything excluded, so every relative link still resolves after installation. `check-consistency.sh` enforces that.
 
