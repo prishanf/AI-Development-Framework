@@ -1,0 +1,44 @@
+schema_version: "1"
+id: teacher-portal
+title: Teacher Portal Release 1
+status: active
+owner: product-owner
+objective: "Teachers complete attendance end to end."
+source_repository: childcare-web
+integration_branch: develop
+default_track: B
+approval_gates: [scope, migration, security, release]
+milestones:
+  - id: attendance
+    outcome: "Teacher completes attendance end to end."
+    exit_items: [WS-01, WS-02]
+    status: active
+work_items:
+  - id: WS-01
+    title: Attendance service
+    milestone: attendance
+    outcome: "Attendance can be persisted."
+    type: service
+    status: ready
+    dependencies: []
+    allowed_files: [server/**, tests/**]
+    forbidden_files: [secrets/**]
+    acceptance: ["Attendance persists for a classroom"]
+    verification: ["yarn test"]
+    track: B
+    risk_tags: [api]
+  - id: WS-02
+    title: Attendance UI
+    milestone: attendance
+    outcome: "Teacher records attendance in the portal."
+    type: ui
+    status: proposed
+    dependencies: [WS-01]
+    allowed_files: [app/**, tests/**]
+    forbidden_files: [secrets/**]
+    acceptance: ["Teacher can submit attendance"]
+    verification: ["yarn test"]
+    track: B
+    risk_tags: [ui]
+decisions: []
+risks: []

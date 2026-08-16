@@ -1,0 +1,31 @@
+schema_version: "1"
+id: initiative-id
+title: Initiative title
+status: proposed
+owner: product-owner
+objective: "Measurable outcome"
+source_repository: repository-name
+integration_branch: main
+default_track: B
+approval_gates: [scope, migration, security, release]
+milestones:
+  - id: milestone-id
+    outcome: "Milestone outcome"
+    exit_items: [ITEM-01]
+    status: proposed
+work_items:
+  - id: ITEM-01
+    title: Bounded vertical work item
+    milestone: milestone-id
+    outcome: "Observable result"
+    type: service
+    status: proposed
+    dependencies: []
+    allowed_files: [src/**]
+    forbidden_files: [secrets/**]
+    acceptance: ["Observable criterion"]
+    verification: ["sh reference/scripts/self-test.sh"]
+    track: B
+    risk_tags: [docs]
+decisions: []
+risks: []
