@@ -185,5 +185,26 @@ expect_fail "an [Unreleased] section fails on track A too" \
   sh "$ROOT/reference/scripts/check-changelog.sh" --track A --manifest "$CL/project.yaml" --base base
 
 echo
+echo "initiative orchestration"
+INIT="$ROOT/examples/initiative-orchestration/initiative.yaml"
+expect_pass "valid initiative graph is accepted" \
+  "$ROOT/reference/scripts/aidf-initiative" "$INIT" validate
+expect_pass "ready item is selected" \
+  "$ROOT/reference/scripts/aidf-initiative" "$INIT" next
+expect_pass "owned path has no conflict" \
+  "$ROOT/reference/scripts/aidf-initiative" "$INIT" conflicts WS-01 server/service.py
+expect_fail "path outside ownership fails closed" \
+  "$ROOT/reference/scripts/aidf-initiative" "$INIT" conflicts WS-01 app/page.vue
+expect_pass "context packet is generated" \
+  "$ROOT/reference/scripts/aidf-initiative" "$INIT" packet WS-01 --output "$TMP/context.json"
+expect_pass "context packet includes sha256 hash" \
+  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["content_hash"].startswith("sha256:")' "$TMP/context.json"
+
+cp "$INIT" "$TMP/cycle.yaml"
+sed -i.bak 's/^    dependencies: \[\]$/    dependencies: [WS-02]/' "$TMP/cycle.yaml"
+expect_fail "dependency cycle fails closed" \
+  "$ROOT/reference/scripts/aidf-initiative" "$TMP/cycle.yaml" validate
+
+echo
 printf 'aidf self-test: %d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]

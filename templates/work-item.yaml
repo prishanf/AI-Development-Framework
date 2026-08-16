@@ -1,0 +1,16 @@
+id: ITEM-01
+title: Bounded vertical work item
+milestone: milestone-id
+status: ready
+dependencies: []
+allowed_files: []
+forbidden_files: []
+acceptance: ["Criterion"]
+verification: ["command"]
+closeout:
+  result: complete
+  source_revision: abc123
+  files_changed: []
+  checks: []
+  risks: []
+  blocked: false

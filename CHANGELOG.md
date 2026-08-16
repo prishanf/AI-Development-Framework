@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.2.0] — 2026-08-13
+
+### Added
+
+- Initiative orchestration contracts for YAML manifests, bounded work items, dependency-aware next-item selection, deterministic JSON context packets, SHA-256 content hashes, and ownership conflict checks.
+
 ## [5.2.0] — 2026-07-29
 
 ### Changed
